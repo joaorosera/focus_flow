@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Flow</title>
+
+  <link rel="stylesheet" href="assets/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- toast -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- modal excluir -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <p>Tem certeza que deseja remover essa tarefa?</p>
+      <div class="modal-actions">
+        <button id="btn-confirmar-exclusao" class="btn btn-danger">Remover</button>
+        <button id="btn-cancelar-exclusao" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <header class="header">
+      <h1 class="logo">Focus Flow</h1>
+      <p class="subtitle">Organize seu dia, uma tarefa por vez.</p>
+    </header>
+
+    <section class="form-section">
+      <div class="input-group">
+
+        <div class="input-wrapper">
+          <input id="input-tarefa" class="input-tarefa"
+            type="text"
+            placeholder="Digite uma nova tarefa..."
+            maxlength="150">
+          <span id="contador-chars" class="contador-chars">0/150</span>
+        </div>
+
+        <select id="select-prioridade" class="select-prioridade">
+          <option value="media">Prioridade: Média</option>
+          <option value="alta">Prioridade: Alta</option>
+          <option value="baixa">Prioridade: Baixa</option>
+        </select>
+
+        <button id="btn-adicionar" class="btn btn-primary">+ Adicionar</button>
+
+      </div>
+    </section>
+
+    <section class="filtros">
+      <button class="btn-filtro ativo" data-filtro="todas">Todas</button>
+      <button class="btn-filtro" data-filtro="pendentes">Pendentes</button>
+      <button class="btn-filtro" data-filtro="concluidas">Concluídas</button>
+    </section>
+
+    <p id="resumo-tarefas" class="resumo-tarefas"></p>
+
+    <ul id="lista-tarefas" class="lista-tarefas"></ul>
+
+    <div id="lista-vazia" class="lista-vazia hidden">
+      <p>Nenhuma tarefa aqui. 🎉</p>
+    </div>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
